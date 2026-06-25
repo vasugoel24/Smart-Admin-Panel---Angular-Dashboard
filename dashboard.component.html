@@ -1,0 +1,46 @@
+<div class="layout">
+
+  <div class="sidebar">
+    <h2>⚡ Admin</h2>
+    <a>Dashboard</a>
+    <a>Users</a>
+    <a>Settings</a>
+  </div>
+
+  <div class="main">
+
+    <h1>📊 Dashboard</h1>
+
+    <div class="cards">
+      <div class="card">👤 Users: {{ users.length }}</div>
+      <div class="card">⚡ Active: 12</div>
+      <div class="card">📈 Growth: 85%</div>
+    </div>
+
+    <div class="form">
+      <input [(ngModel)]="newName" placeholder="Name">
+      <input [(ngModel)]="newRole" placeholder="Role">
+      <button (click)="addUser()">Add</button>
+    </div>
+
+    <input class="search" [(ngModel)]="searchText" placeholder="Search user">
+
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Action</th>
+      </tr>
+
+      <tr *ngFor="let user of filteredUsers(); let i = index">
+        <td>{{ user.name }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button (click)="deleteUser(i)">Delete</button>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+</div>
